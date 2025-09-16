@@ -1,0 +1,10 @@
+<div class="tech" data-tilt data-tooltip>
+  <div class="tech-logo">
+    <img loading="lazy" src="{{ url_for('static', filename='images/logos/' + t.logo) }}" alt="{{ t.name }} logo">
+  </div>
+  <div class="tech-name">{{ t.name }}</div>
+  <div class="tip">
+    <div class="tip-title">{{ t.name }} · {{ t.xp }}</div>
+    <div class="tip-desc">{{ t.desc }}</div>
+  </div>
+</div>

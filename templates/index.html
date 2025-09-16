@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section id="home" class="panel theme-1">
+  <div class="inner hero reveal">
+    <div class="hero-left"><img class="avatar" src="{{ url_for('static', filename='images/profile.png') }}" alt="Foto de {{ profile.name }}"></div>
+    <div class="hero-right">
+      <h1><span class="hi">Hola, soy</span> {{ profile.name }}</h1>
+      <h2>{{ profile.title }}</h2>
+      <p class="summary">{{ profile.summary }}</p>
+      <div class="contacts">
+        <a href="mailto:{{ profile.email }}">{{ profile.email }}</a><span>•</span>
+        <a href="tel:{{ profile.phone | replace(' ', '') }}">{{ profile.phone }}</a><span>•</span>
+        {% for k, v in profile.links.items() %}<a target="_blank" href="{{ v }}">{{ k }}</a>{% if not loop.last %}<span>•</span>{% endif %}{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="panel theme-2">
+  <div class="inner stack reveal">
+    <h3>Tech Stack</h3>
+    <div class="tech-grid">
+      {% for t in tech %}
+      <div class="tech" data-tilt data-tooltip>
+        <div class="tech-logo">
+          <img loading="lazy" src="{{ url_for('static', filename='images/logos/' + t.logo) }}" alt="{{ t.name }} logo" onerror="this.onerror=null;this.src=''; this.closest('.tech').classList.add('fallback');">
+        </div>
+        <div class="tech-name">{{ t.name }}</div>
+        <div class="tip">
+          <div class="tip-title">{{ t.name }} · {{ t.xp }}</div>
+          <div class="tip-desc">{{ t.desc }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="note">* Pasa el cursor sobre cada tarjeta para ver experiencia y habilidades.</p>
+  </div>
+</section>
+
+<section id="exp" class="panel theme-3">
+  <div class="inner experience reveal">
+    <h3>Experiencia</h3>
+    <ol class="timeline">
+      {% for item in experience %}{% include "components/timeline_item.html" %}{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section id="edu" class="panel theme-4">
+  <div class="inner education two-col reveal">
+    <div>
+      <h3>Formación</h3>
+<div class="edu-list">
+  {% for e in education %}
+  <div class="edu-item reveal" data-tilt>
+    <div class="edu-logo">
+      <img
+        loading="lazy"
+        src="{{ url_for('static', filename='images/logos/' + (e.logo or '')) }}"
+        alt="Logo {{ e.school }}"
+        onerror="this.style.display='none'">
+    </div>
+    <div class="edu-text">
+      <div class="edu-school">{{ e.school }}</div>
+      <div class="edu-program">{{ e.program }}</div>
+      <div class="edu-years">{{ e.years }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+    </div>
+    <div>
+      <h3>Certificaciones</h3>
+      <div class="cert-grid">{% for c in certs %}<a class="cert-card" target="_blank" href="{{ c.url }}"><div class="cert-ribbon">Verified</div><div class="cert-title">{{ c.name }}</div><div class="cert-by">{{ c.by }}</div></a>{% endfor %}</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto" class="footer"><p>© {{ profile.name }} — {{ profile.location }}</p></footer>
+{% endblock %}

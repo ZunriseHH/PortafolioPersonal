@@ -1,0 +1,33 @@
+<li class="tl-item">
+  <div class="tl-dot"></div>
+  <div class="tl-content">
+    <div class="tl-header">
+      <span class="tl-period">{{ item.period }}</span>
+      <h4>{{ item.role }} — <span class="muted">{{ item.company }}</span></h4>
+    </div>
+    <ul class="tl-bullets">
+      {% for b in item.bullets %}<li>{{ b }}</li>{% endfor %}
+    </ul>
+
+    {% if item.tools %}
+    <div class="toolstrip">
+      {% for code in item.tools %}
+        {% set meta = tool_info.get(code, {"name": code|upper, "desc": "Herramienta usada en este proyecto"}) %}
+        <div class="tooltile" data-tilt data-tooltip>
+          <div class="tool-logo">
+            <img loading="lazy"
+                 src="{{ url_for('static', filename='images/logos/' + code + '.svg') }}"
+                 alt="{{ meta.name }} logo"
+                 onerror="this.onerror=null;this.src=''; this.closest('.tooltile').classList.add('fallback');">
+          </div>
+          <div class="tool-name">{{ meta.name }}</div>
+          <div class="tip">
+            <div class="tip-title">{{ meta.name }}</div>
+            <div class="tip-desc">{{ meta.desc }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</li>
